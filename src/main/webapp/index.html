@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optical Shop - Login & Admin Portal</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            /* Updated to use a relative path from your web project folder */
+            background: url('https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+             }
+        .container {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+            padding: 40px; border-radius: 10px; box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            width: 100%; max-width: 400px; color: white;
+        }
+        h2 { text-align: center; margin-bottom: 20px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; font-size: 14px; }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 10px; border: none; border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9); outline: none;
+        }
+        .btn {
+            width: 100%; padding: 10px; border: none; border-radius: 5px; cursor: pointer;
+            background: #007BFF; color: white; font-size: 16px; font-weight: bold; transition: 0.3s;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-admin { background: #dc3545; margin-top: 10px; }
+        .btn-admin:hover { background: #c82333; }
+        .toggle-text { text-align: center; margin-top: 15px; font-size: 14px; }
+        .toggle-text span { color: #66b2ff; cursor: pointer; text-decoration: underline; }
+        
+        /* Hide register and admin forms by default */
+        #register-form, #admin-login-form { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="login-form">
+        <h2>Customer Login</h2>
+        <form action="LoginServlet" method="POST">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <div class="toggle-text">
+            New user? <span onclick="showForm('register-form')">Register here</span><br><br>
+            <span onclick="showForm('admin-login-form')" style="color: #ff9999;">Go to Admin Portal</span>
+        </div>
+    </div>
+
+    <div id="register-form">
+        <h2>Create Account</h2>
+        <form action="RegisterServlet" method="POST">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="fullName" required>
+            </div>
+            <div class="input-group">
+                <label>Email (Gmail)</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" required>
+            </div>
+            <div class="input-group">
+                <label>Choose Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="input-group">
+                <label>Choose Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <div class="toggle-text">
+            Already have an account? <span onclick="showForm('login-form')">Login here</span>
+        </div>
+    </div>
+
+    <div id="admin-login-form">
+        <h2>Admin Portal</h2>
+        <form action="AdminLoginServlet" method="POST">
+            <div class="input-group">
+                <label>Admin Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="input-group">
+                <label>Admin Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-admin">Admin Login</button>
+        </form>
+        <div class="toggle-text">
+            Not an admin? <span onclick="showForm('login-form')">Customer Login</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function showForm(formId) {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('register-form').style.display = 'none';
+        document.getElementById('admin-login-form').style.display = 'none';
+        
+        document.getElementById(formId).style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
